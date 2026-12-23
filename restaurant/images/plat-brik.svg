@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-labelledby="titre-brik">
+  <title id="titre-brik">Brik à l'œuf doré servi avec citron et persil</title>
+  <rect width="400" height="260" fill="#f3e6d3"/>
+  <ellipse cx="204" cy="140" rx="146" ry="96" fill="#000000" fill-opacity="0.09"/>
+  <ellipse cx="200" cy="132" rx="144" ry="92" fill="#fffcf7" stroke="#2c6687" stroke-width="6"/>
+  <path d="M110 172 L212 66 L296 170 Z" fill="#e0a43b" stroke="#b87414" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M132 164 L212 84 L276 162 Z" fill="#f2c45a" fill-opacity="0.75"/>
+  <circle cx="206" cy="140" r="14" fill="#d97706" fill-opacity="0.45"/>
+  <circle cx="294" cy="112" r="24" fill="#f5d94e" stroke="#e0ba19" stroke-width="3"/>
+  <line x1="294" y1="90" x2="294" y2="134" stroke="#fff7c2" stroke-width="2"/>
+  <line x1="272" y1="112" x2="316" y2="112" stroke="#fff7c2" stroke-width="2"/>
+  <circle cx="116" cy="118" r="10" fill="#3d5a45"/>
+  <circle cx="132" cy="108" r="8" fill="#52795c"/>
+  <circle cx="106" cy="130" r="7" fill="#52795c"/>
+</svg>

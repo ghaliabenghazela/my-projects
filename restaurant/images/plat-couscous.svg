@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-labelledby="titre-couscous">
+  <title id="titre-couscous">Couscous royal à l'agneau et aux légumes de saison</title>
+  <rect width="400" height="260" fill="#f2e4d0"/>
+  <circle cx="204" cy="138" r="102" fill="#000000" fill-opacity="0.1"/>
+  <circle cx="200" cy="130" r="100" fill="#fffaf3" stroke="#1e5c8a" stroke-width="7"/>
+  <circle cx="200" cy="130" r="82" fill="#eab550"/>
+  <ellipse cx="200" cy="126" rx="40" ry="30" fill="#9c391c"/>
+  <ellipse cx="200" cy="122" rx="30" ry="20" fill="#c2522d"/>
+  <ellipse cx="154" cy="98" rx="16" ry="10" transform="rotate(-25 154 98)" fill="#e67e22"/>
+  <ellipse cx="246" cy="100" rx="16" ry="10" transform="rotate(25 246 100)" fill="#f3b63a"/>
+  <ellipse cx="160" cy="166" rx="18" ry="10" transform="rotate(20 160 166)" fill="#4b7c3b"/>
+  <ellipse cx="240" cy="168" rx="17" ry="10" transform="rotate(-20 240 168)" fill="#d6c4a0"/>
+  <circle cx="136" cy="134" r="6" fill="#f7e2b2"/>
+  <circle cx="264" cy="134" r="6" fill="#f7e2b2"/>
+  <circle cx="200" cy="72" r="6" fill="#f7e2b2"/>
+  <circle cx="200" cy="186" r="6" fill="#f7e2b2"/>
+</svg>

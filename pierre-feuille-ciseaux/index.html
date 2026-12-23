@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu Pierre-Feuille-Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <div>
+        <h1>Pierre · Feuille · Ciseaux</h1>
+        <p class="sous-titre">Affrontez l'ordinateur — raccourcis clavier : P, F, C (et R pour rejouer).</p>
+      </div>
+      <a class="lien-retour" href="../index.html">Accueil TP</a>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <!-- Mode de jeu et scores -->
+    <section class="panneau-scores" aria-labelledby="titre-scores">
+      <div class="barre-mode">
+        <h2 id="titre-scores" class="titre-bloc">Tableau des scores</h2>
+        <div class="selecteur-mode">
+          <label for="mode-jeu">Mode :</label>
+          <select id="mode-jeu" name="mode">
+            <option value="5" selected>Premier à 5 points</option>
+            <option value="0">Partie libre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grille-scores">
+        <article class="carte-score score-joueur">
+          <h3>Joueur</h3>
+          <p id="score-joueur" class="valeur-score">0</p>
+        </article>
+        <article class="carte-score score-egalite">
+          <h3>Égalités</h3>
+          <p id="score-egalite" class="valeur-score">0</p>
+        </article>
+        <article class="carte-score score-ordi">
+          <h3>Ordinateur</h3>
+          <p id="score-ordi" class="valeur-score">0</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Zone de duel -->
+    <section class="panneau-jeu" aria-labelledby="titre-action">
+      <h2 id="titre-action" class="titre-centre">Choisissez votre coup</h2>
+
+      <div class="zone-choix">
+        <button type="button" class="btn-coup" data-coup="pierre">
+          <img src="images/pierre.svg" alt="Pierre" width="96" height="96">
+          <span>Pierre</span>
+        </button>
+
+        <button type="button" class="btn-coup" data-coup="feuille">
+          <img src="images/feuille.svg" alt="Feuille" width="96" height="96">
+          <span>Feuille</span>
+        </button>
+
+        <button type="button" class="btn-coup" data-coup="ciseaux">
+          <img src="images/ciseaux.svg" alt="Ciseaux" width="96" height="96">
+          <span>Ciseaux</span>
+        </button>
+      </div>
+
+      <div class="zone-duel" aria-live="polite">
+        <article class="carte-duel" id="carte-joueur">
+          <h3>Votre choix</h3>
+          <p id="affichage-joueur" class="choix-texte">—</p>
+        </article>
+
+        <p class="vs">VS</p>
+
+        <article class="carte-duel" id="carte-ordi">
+          <h3>Choix de l'ordinateur</h3>
+          <p id="affichage-ordi" class="choix-texte">—</p>
+        </article>
+      </div>
+
+      <div id="bandeau-resultat" class="bandeau-resultat neutre" role="status" aria-live="polite">
+        <p id="texte-resultat" class="texte-resultat">Faites votre premier choix pour lancer la partie !</p>
+        <p id="detail-resultat" class="detail-resultat"></p>
+      </div>
+
+      <div class="actions-jeu">
+        <button type="button" id="btn-reinitialiser" class="btn-rejouer">Rejouer / Réinitialiser</button>
+      </div>
+    </section>
+
+    <!-- Historique des manches -->
+    <section class="panneau-historique" aria-labelledby="titre-historique">
+      <h2 id="titre-historique" class="titre-bloc">Historique des manches</h2>
+      <ul id="liste-historique" class="liste-historique"></ul>
+      <p id="historique-vide" class="historique-vide">Aucune manche jouée pour le moment.</p>
+    </section>
+  </main>
+
+  <footer class="pied-page">
+    <p>Projet 5 · TP Programmation Web — ESEN La Manouba</p>
+  </footer>
+</body>
+</html>

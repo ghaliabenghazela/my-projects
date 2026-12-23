@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List — Gestionnaire de tâches</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="entete-app">
+    <div class="conteneur entete-interne">
+      <div>
+        <h1>Ma To-Do List</h1>
+        <p class="sous-titre">Organisez vos tâches au quotidien. Sauvegarde automatique dans votre navigateur.</p>
+      </div>
+      <a class="lien-retour" href="../index.html">Accueil TP</a>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section class="panneau-taches" aria-labelledby="titre-ajout">
+      <h2 id="titre-ajout" class="masque-visuel">Ajouter et gérer les tâches</h2>
+
+      <form id="formulaire-tache" class="formulaire-ajout" novalidate>
+        <label for="champ-tache" class="masque-visuel">Nouvelle tâche</label>
+        <input
+          type="text"
+          id="champ-tache"
+          name="tache"
+          placeholder="Ex. Réviser le cours de JavaScript..."
+          maxlength="140"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn-ajouter">Ajouter</button>
+      </form>
+      <p id="message-erreur" class="message-erreur" role="alert" aria-live="polite"></p>
+
+      <div class="barre-controle">
+        <p id="compteur-taches" class="compteur" aria-live="polite">0 tâche restante</p>
+
+        <div class="filtres" role="group" aria-label="Filtrer les tâches">
+          <button type="button" class="btn-filtre actif" data-filtre="toutes" aria-pressed="true">Toutes</button>
+          <button type="button" class="btn-filtre" data-filtre="actives" aria-pressed="false">Actives</button>
+          <button type="button" class="btn-filtre" data-filtre="terminees" aria-pressed="false">Terminées</button>
+        </div>
+      </div>
+
+      <ul id="liste-taches" class="liste-taches" aria-label="Liste des tâches"></ul>
+
+      <p id="etat-vide" class="etat-vide">Aucune tâche pour le moment. Ajoutez-en une ci-dessus !</p>
+
+      <div class="pied-panneau">
+        <button type="button" id="btn-effacer-terminees" class="btn-secondaire" disabled>
+          Effacer les tâches terminées
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-page">
+    <p>Projet 3 · TP Programmation Web — ESEN La Manouba</p>
+  </footer>
+</body>
+</html>

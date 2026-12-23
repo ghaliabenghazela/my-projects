@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dar El Medina — Restaurant Tunisien &amp; Méditerranéen</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a href="#accueil" class="logo">Dar El Medina</a>
+
+      <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale">
+        <span class="barre"></span>
+        <span class="barre"></span>
+        <span class="barre"></span>
+      </button>
+
+      <nav id="nav-principale" class="navigation" aria-label="Navigation principale">
+        <ul class="liste-menu">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#carte">La Carte</a></li>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="../index.html">Accueil TP</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section Accueil -->
+    <section id="accueil" class="section-hero" aria-labelledby="titre-hero">
+      <div class="conteneur grille-hero">
+        <div class="texte-hero">
+          <p class="surtitre">Cuisine tunisienne de maison · La Marsa</p>
+          <h1 id="titre-hero">Des saveurs généreuses, servies avec chaleur</h1>
+          <p class="description-hero">
+            Chaque jour, notre brigade prépare des recettes familiales transmises de génération en génération
+            avec de l'huile d'olive du Cap Bon, des épices moulues maison et du poisson frais de la côte.
+          </p>
+          <div class="groupe-boutons">
+            <a href="#carte" class="btn btn-primaire">Découvrir la carte</a>
+            <a href="#reservation" class="btn btn-contour">Réserver une table</a>
+          </div>
+        </div>
+        <figure class="visuel-hero">
+          <img src="images/hero-plat.svg" alt="Assiette de couscous traditionnel entourée de harissa et citron" width="520" height="420">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section Carte des plats -->
+    <section id="carte" class="section-bloc" aria-labelledby="titre-carte">
+      <div class="conteneur">
+        <div class="entete-section">
+          <p class="surtitre">Nos spécialités</p>
+          <h2 id="titre-carte">La Carte des Plats</h2>
+          <p class="texte-centre">Filtrez par catégorie pour composer votre repas.</p>
+        </div>
+
+        <div class="barre-filtres" role="group" aria-label="Filtrer les plats par catégorie">
+          <button type="button" class="btn-filtre actif" data-categorie="tous" aria-pressed="true">Tout</button>
+          <button type="button" class="btn-filtre" data-categorie="entree" aria-pressed="false">Entrées</button>
+          <button type="button" class="btn-filtre" data-categorie="plat" aria-pressed="false">Plats</button>
+          <button type="button" class="btn-filtre" data-categorie="dessert" aria-pressed="false">Desserts</button>
+        </div>
+
+        <div class="grille-plats" id="grille-plats">
+          <article class="carte-plat" data-categorie="entree">
+            <figure class="image-plat">
+              <img src="images/plat-brik.svg" alt="Brik croustillant à l'œuf avec quartier de citron" width="400" height="260">
+            </figure>
+            <div class="contenu-plat">
+              <div class="ligne-titre-prix">
+                <h3>Brik à l'œuf &amp; thon</h3>
+                <span class="prix">11 TND</span>
+              </div>
+              <p>Feuille de malsouka dorée minute, thon effiloché, câpres, persil frais et œuf coulant.</p>
+              <span class="badge-plat">Entrée · Fait maison</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="entree">
+            <figure class="image-plat">
+              <img src="images/plat-lablabi.svg" alt="Bol de lablabi chaud garni d'un œuf mollet et d'harissa" width="400" height="260">
+            </figure>
+            <div class="contenu-plat">
+              <div class="ligne-titre-prix">
+                <h3>Lablabi de la médina</h3>
+                <span class="prix">14 TND</span>
+              </div>
+              <p>Pois chiches mijotés au cumin, huile d'olive vierge, harissa maison, œuf mollet et olives.</p>
+              <span class="badge-plat">Entrée · Traditionnel</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="plat">
+            <figure class="image-plat">
+              <img src="images/plat-couscous.svg" alt="Couscous royal à l'agneau accompagné de légumes" width="400" height="260">
+            </figure>
+            <div class="contenu-plat">
+              <div class="ligne-titre-prix">
+                <h3>Couscous à l'agneau</h3>
+                <span class="prix">34 TND</span>
+              </div>
+              <p>Semoule fine roulée à la main, épaule d'agneau fondante, pois chiches, courge et carottes.</p>
+              <span class="badge-plat">Plat · Spécialité</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="plat">
+            <figure class="image-plat">
+              <img src="images/plat-dorade.svg" alt="Dorade royale grillée servie avec rondelle de citron" width="400" height="260">
+            </figure>
+            <div class="contenu-plat">
+              <div class="ligne-titre-prix">
+                <h3>Dorade royale grillée</h3>
+                <span class="prix">38 TND</span>
+              </div>
+              <p>Poisson entier mariné à l'ail et au romarin, grillé sur braise, légumes rôtis et citron.</p>
+              <span class="badge-plat">Plat · Pêche du jour</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="plat">
+            <figure class="image-plat">
+              <img src="images/plat-tajine.svg" alt="Part de tajine tunisien doré au persil" width="400" height="260">
+            </figure>
+            <div class="contenu-plat">
+              <div class="ligne-titre-prix">
+                <h3>Tajine tunisien au poulet</h3>
+                <span class="prix">24 TND</span>
+              </div>
+              <p>Gratin parfumé au poulet rôti, fromage râpé, pommes de terre et herbes aromatiques.</p>
+              <span class="badge-plat">Plat · Classique</span>
+            </div>
+          </article>
+
+          <article class="carte-plat" data-categorie="dessert">
+            <figure class="image-plat">
+              <img src="images/plat-makroudh.svg" alt="Makroudhs au miel accompagnés d'un verre de thé aux pignons" width="400" height="260">
+            </figure>
+            <div class="contenu-plat">
+              <div class="ligne-titre-prix">
+                <h3>Makroudhs &amp; thé aux pignons</h3>
+                <span class="prix">12 TND</span>
+              </div>
+              <p>Trois losanges de semoule fourrés aux dattes deglet nour, sirop à la fleur d'oranger et thé à la menthe.</p>
+              <span class="badge-plat">Dessert · Végétarien</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="a-propos" class="section-bloc section-creme" aria-labelledby="titre-apropos">
+      <div class="conteneur grille-apropos">
+        <figure class="image-apropos">
+          <img src="images/salle-restaurant.svg" alt="Salle lumineuse de Dar El Medina avec arches bleues et lanternes" width="520" height="340">
+        </figure>
+        <div class="texte-apropos">
+          <p class="surtitre">Notre histoire</p>
+          <h2 id="titre-apropos">L'hospitalité tunisienne depuis 2016</h2>
+          <p>
+            Installé à deux pas de la corniche de La Marsa, Dar El Medina est né d'une envie simple :
+            offrir une cuisine authentique dans un décor épuré rappelant les patios de la médina.
+          </p>
+          <p>
+            Nous travaillons en circuit court avec des maraîchers, potiers et oléiculteurs de la région
+            afin de respecter la saisonnalité et sublimer chaque ingrédient.
+          </p>
+          <ul class="liste-valeurs">
+            <li><strong>Produits frais :</strong> livraisons quotidiennes du marché local.</li>
+            <li><strong>Fait maison :</strong> harissa, semoule roulée et pâtisseries sur place.</li>
+            <li><strong>Accueil chaleureux :</strong> terrasse ombragée et salle climatisée.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Réservation -->
+    <section id="reservation" class="section-bloc" aria-labelledby="titre-reservation">
+      <div class="conteneur conteneur-reservation">
+        <div class="entete-section">
+          <p class="surtitre">Votre table</p>
+          <h2 id="titre-reservation">Réserver une table</h2>
+          <p class="texte-centre">Complétez ce formulaire pour réserver votre déjeuner ou votre dîner.</p>
+        </div>
+
+        <form id="formulaire-reservation" class="formulaire-reservation" novalidate>
+          <div class="rangee-deux">
+            <div class="champ">
+              <label for="res-nom">Nom complet</label>
+              <input type="text" id="res-nom" name="nom" autocomplete="name" required>
+              <p class="msg-erreur" id="err-res-nom" aria-live="polite"></p>
+            </div>
+
+            <div class="champ">
+              <label for="res-tel">Téléphone</label>
+              <input type="tel" id="res-tel" name="telephone" placeholder="Ex. 22 123 456" required>
+              <p class="msg-erreur" id="err-res-tel" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="rangee-trois">
+            <div class="champ">
+              <label for="res-date">Date souhaitée</label>
+              <input type="date" id="res-date" name="date" required>
+              <p class="msg-erreur" id="err-res-date" aria-live="polite"></p>
+            </div>
+
+            <div class="champ">
+              <label for="res-heure">Créneau horaire</label>
+              <select id="res-heure" name="heure" required>
+                <option value="">-- Choisir --</option>
+                <option value="12:30">12:30 (Déjeuner)</option>
+                <option value="13:30">13:30 (Déjeuner)</option>
+                <option value="19:30">19:30 (Dîner)</option>
+                <option value="20:30">20:30 (Dîner)</option>
+                <option value="21:30">21:30 (Dîner)</option>
+              </select>
+              <p class="msg-erreur" id="err-res-heure" aria-live="polite"></p>
+            </div>
+
+            <div class="champ">
+              <label for="res-personnes">Nombre de personnes</label>
+              <input type="number" id="res-personnes" name="personnes" min="1" max="12" value="2" required>
+              <p class="msg-erreur" id="err-res-personnes" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="champ">
+            <label for="res-note">Précisions (allergies, terrasse, occasion spéciale)</label>
+            <textarea id="res-note" name="note" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primaire">Confirmer la réservation</button>
+          <p class="msg-succes" id="succes-reservation" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="pied-page">
+    <div class="conteneur grille-pied">
+      <section aria-labelledby="pied-marque">
+        <h2 id="pied-marque" class="logo-pied">Dar El Medina</h2>
+        <p>Restaurant de cuisine tunisienne traditionnelle et méditerranéenne.</p>
+      </section>
+
+      <section aria-labelledby="pied-horaires">
+        <h2 id="pied-horaires">Horaires d'ouverture</h2>
+        <ul class="liste-pied">
+          <li>Mardi – Vendredi : 12h00 – 23h00</li>
+          <li>Samedi – Dimanche : 12h00 – 23h30</li>
+          <li>Lundi : Fermé</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="pied-coordonnees">
+        <h2 id="pied-coordonnees">Coordonnées</h2>
+        <address class="adresse-pied">
+          <p>18 Rue de la Corniche, 2070 La Marsa</p>
+          <p>Tél. : +216 71 000 123</p>
+          <p>E-mail : contact@dar-el-medina.example</p>
+        </address>
+      </section>
+    </div>
+
+    <div class="bas-pied">
+      <div class="conteneur bas-pied-interne">
+        <p>© 2026 Dar El Medina (projet fictif ESEN La Manouba)</p>
+        <a href="../index.html">Retour à la liste des TP</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

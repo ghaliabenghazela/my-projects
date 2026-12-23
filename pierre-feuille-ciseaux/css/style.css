@@ -1,0 +1,417 @@
+/* ==========================================================================
+   Projet 5 — Jeu Pierre-Feuille-Ciseaux
+   ========================================================================== */
+
+:root {
+  --fond: #f1f5f9;
+  --surface: #ffffff;
+  --texte: #0f172a;
+  --texte-doux: #475569;
+  --accent: #4f46e5;
+  --accent-survol: #4338ca;
+  --gagne-fond: #dcfce7;
+  --gagne-texte: #166534;
+  --perdu-fond: #fee2e2;
+  --perdu-texte: #991b1b;
+  --egalite-fond: #fef3c7;
+  --egalite-texte: #92400e;
+  --bordure: #d5dde8;
+  --ombre: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 54rem);
+  margin-inline: auto;
+}
+
+.entete {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+  color: #ffffff;
+  padding: 2rem 0;
+}
+
+.entete-interne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.entete h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+}
+
+.sous-titre {
+  margin: 0;
+  color: #e0e7ff;
+  font-size: 0.94rem;
+}
+
+.lien-retour {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.45rem;
+}
+
+.lien-retour:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+main {
+  flex: 1;
+  padding: 2rem 0 3rem;
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.panneau-scores,
+.panneau-jeu,
+.panneau-historique {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--ombre);
+}
+
+.barre-mode {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.titre-bloc {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.titre-centre {
+  margin: 0 0 1.25rem;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.selecteur-mode {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.selecteur-mode select {
+  padding: 0.4rem 0.65rem;
+  font: inherit;
+  border: 1px solid var(--bordure);
+  border-radius: 0.45rem;
+  background-color: #f8fafc;
+  color: var(--texte);
+}
+
+.grille-scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.carte-score {
+  text-align: center;
+  padding: 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--bordure);
+  background-color: #f8fafc;
+}
+
+.carte-score h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.valeur-score {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.3rem);
+  font-weight: 800;
+}
+
+.score-joueur .valeur-score { color: #059669; }
+.score-egalite .valeur-score { color: #d97706; }
+.score-ordi .valeur-score { color: #dc2626; }
+
+/* Boutons de choix */
+.zone-choix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-coup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1rem 0.75rem;
+  border: 2px solid var(--bordure);
+  border-radius: 0.9rem;
+  background-color: #f8fafc;
+  color: var(--texte);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-coup:hover:not(:disabled) {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.14);
+}
+
+.btn-coup:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-coup img {
+  width: min(100%, 5.5rem);
+  height: auto;
+}
+
+/* Zone de duel */
+.zone-duel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.carte-duel {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background-color: #f8fafc;
+  border: 2px solid var(--bordure);
+  text-align: center;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.carte-duel h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+  text-transform: uppercase;
+}
+
+.choix-texte {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.carte-duel.gagnant {
+  border-color: #059669;
+  background-color: var(--gagne-fond);
+}
+
+.carte-duel.perdant {
+  border-color: #dc2626;
+  background-color: var(--perdu-fond);
+}
+
+.vs {
+  margin: 0;
+  font-weight: 900;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+@keyframes rebond {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.animation-manche {
+  animation: rebond 0.35s ease;
+}
+
+/* Résultat */
+.bandeau-resultat {
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+  border: 1px solid transparent;
+}
+
+.bandeau-resultat.neutre {
+  background-color: #eef2ff;
+  color: #312e81;
+  border-color: #c7d2fe;
+}
+
+.bandeau-resultat.gagne {
+  background-color: var(--gagne-fond);
+  color: var(--gagne-texte);
+  border-color: #86efac;
+}
+
+.bandeau-resultat.perdu {
+  background-color: var(--perdu-fond);
+  color: var(--perdu-texte);
+  border-color: #fca5a5;
+}
+
+.bandeau-resultat.egalite {
+  background-color: var(--egalite-fond);
+  color: var(--egalite-texte);
+  border-color: #fcd34d;
+}
+
+.texte-resultat {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.detail-resultat {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+}
+
+.actions-jeu {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-rejouer {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.55rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-rejouer:hover {
+  background-color: var(--accent-survol);
+}
+
+/* Historique */
+.liste-historique {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.ligne-historique {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.92rem;
+  border: 1px solid var(--bordure);
+}
+
+.ligne-historique.gagne { background-color: var(--gagne-fond); color: var(--gagne-texte); }
+.ligne-historique.perdu { background-color: var(--perdu-fond); color: var(--perdu-texte); }
+.ligne-historique.egalite { background-color: var(--egalite-fond); color: var(--egalite-texte); }
+
+.historique-vide {
+  margin: 0.85rem 0 0;
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+}
+
+.historique-vide.cache {
+  display: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pied-page {
+  text-align: center;
+  padding: 1.15rem;
+  color: var(--texte-doux);
+  font-size: 0.88rem;
+}
+
+.pied-page p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .zone-choix,
+  .grille-scores {
+    gap: 0.6rem;
+  }
+
+  .btn-coup {
+    padding: 0.7rem 0.35rem;
+    font-size: 0.88rem;
+  }
+
+  .zone-duel {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .vs {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animation-manche {
+    animation: none;
+  }
+
+  .btn-coup {
+    transition: none;
+  }
+}

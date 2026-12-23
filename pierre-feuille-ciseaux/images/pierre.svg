@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="titre-pierre">
+  <title id="titre-pierre">Symbole Pierre</title>
+  <circle cx="60" cy="60" r="54" fill="#e2e8f0"/>
+  <path d="M28 74 L26 52 L42 32 L72 28 L94 46 L90 78 L64 90 L38 86 Z" fill="#64748b" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M40 44 L66 40 L76 52 L44 56 Z" fill="#94a3b8"/>
+  <path d="M44 74 L74 70" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+</svg>

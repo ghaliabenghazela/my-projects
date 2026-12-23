@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-labelledby="titre-makroudh">
+  <title id="titre-makroudh">Assiette de makroudhs dorés aux dattes et au miel avec thé aux pignons</title>
+  <rect width="400" height="260" fill="#f2e4cf"/>
+  <circle cx="182" cy="140" r="96" fill="#000000" fill-opacity="0.09"/>
+  <circle cx="178" cy="132" r="94" fill="#fffaf3" stroke="#b8860b" stroke-width="6"/>
+  <polygon points="108,132 146,104 184,132 146,160" fill="#d99429" stroke="#a6640d" stroke-width="2.5"/>
+  <line x1="126" y1="132" x2="166" y2="132" stroke="#5c2d16" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="172,102 210,74 248,102 210,130" fill="#e6a639" stroke="#a6640d" stroke-width="2.5"/>
+  <line x1="190" y1="102" x2="230" y2="102" stroke="#5c2d16" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="166,166 204,138 242,166 204,194" fill="#d99429" stroke="#a6640d" stroke-width="2.5"/>
+  <line x1="184" y1="166" x2="224" y2="166" stroke="#5c2d16" stroke-width="7" stroke-linecap="round"/>
+  <rect x="288" y="88" width="54" height="84" rx="8" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+  <rect x="291" y="112" width="48" height="57" rx="5" fill="#b45309"/>
+  <circle cx="304" cy="116" r="3" fill="#fde68a"/>
+  <circle cx="315" cy="118" r="3" fill="#fde68a"/>
+  <circle cx="326" cy="116" r="3" fill="#fde68a"/>
+  <path d="M304 82 Q298 70 306 58" stroke="#c7b299" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M322 82 Q328 70 320 58" stroke="#c7b299" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

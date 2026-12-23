@@ -1,0 +1,585 @@
+/* ==========================================================================
+   Projet 2 — Restaurant « Dar El Medina »
+   ========================================================================== */
+
+:root {
+  --fond: #faf6f0;
+  --fond-creme: #f1e6d8;
+  --surface: #ffffff;
+  --texte: #2b241d;
+  --texte-doux: #615347;
+  --accent: #a63d1f;
+  --accent-survol: #842e16;
+  --olive: #3d5a45;
+  --bordure: #e3d6c4;
+  --erreur: #b91c1c;
+  --succes-fond: #e6f4ea;
+  --succes-texte: #1f5430;
+  --ombre: 0 8px 24px rgba(43, 36, 29, 0.08);
+  --ombre-survol: 0 14px 32px rgba(43, 36, 29, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.logo,
+.logo-pied {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+/* En-tête et menu responsive */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 246, 240, 0.96);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete-interne {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.liste-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.4rem;
+}
+
+.liste-menu a {
+  text-decoration: none;
+  color: var(--texte);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.liste-menu a:hover,
+.liste-menu a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.btn-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.45rem;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.barre {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--texte);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.btn-hamburger.actif .barre:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.btn-hamburger.actif .barre:nth-child(2) {
+  opacity: 0;
+}
+
+.btn-hamburger.actif .barre:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Focus accessible */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 2px;
+}
+
+/* Section Hero */
+.section-hero {
+  padding: 3.5rem 0 4rem;
+  background-color: var(--fond-creme);
+}
+
+.grille-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.surtitre {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.texte-hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  line-height: 1.12;
+  color: var(--texte);
+}
+
+.description-hero {
+  margin: 0 0 1.75rem;
+  color: var(--texte-doux);
+  max-width: 34rem;
+}
+
+.groupe-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.78rem 1.45rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primaire {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primaire:hover {
+  background-color: var(--accent-survol);
+}
+
+.btn-contour {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: transparent;
+}
+
+.btn-contour:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.visuel-hero {
+  margin: 0;
+}
+
+.visuel-hero img {
+  border-radius: 1.5rem;
+  box-shadow: var(--ombre);
+}
+
+/* Sections */
+.section-bloc {
+  padding: 4rem 0;
+}
+
+.section-creme {
+  background-color: var(--fond-creme);
+}
+
+.entete-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.entete-section h2,
+.texte-apropos h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+}
+
+.texte-centre {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+/* Filtres de la carte */
+.barre-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.btn-filtre {
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background-color: var(--surface);
+  color: var(--texte);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-filtre:hover {
+  border-color: var(--accent);
+}
+
+.btn-filtre.actif {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Grille de plats */
+.grille-plats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 1.75rem;
+}
+
+.carte-plat {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  box-shadow: var(--ombre);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carte-plat:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ombre-survol);
+}
+
+.carte-plat.masque {
+  display: none;
+}
+
+.image-plat {
+  margin: 0;
+  overflow: hidden;
+}
+
+.image-plat img {
+  width: 100%;
+  transition: transform 0.35s ease;
+}
+
+.carte-plat:hover .image-plat img {
+  transform: scale(1.05);
+}
+
+.contenu-plat {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.6rem;
+}
+
+.ligne-titre-prix {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.ligne-titre-prix h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.prix {
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.contenu-plat p {
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 0.94rem;
+  flex: 1;
+}
+
+.badge-plat {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--olive);
+  background-color: #ebf2ec;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* Section À propos */
+.grille-apropos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.image-apropos {
+  margin: 0;
+}
+
+.image-apropos img {
+  border-radius: 1rem;
+  box-shadow: var(--ombre);
+}
+
+.liste-valeurs {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+/* Réservation */
+.conteneur-reservation {
+  width: min(100% - 2rem, 48rem);
+}
+
+.formulaire-reservation {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: var(--ombre);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.rangee-deux {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+.rangee-trois {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.champ {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.champ label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  font: inherit;
+  border: 1px solid var(--bordure);
+  border-radius: 0.5rem;
+  background-color: var(--fond);
+  color: var(--texte);
+}
+
+.champ input.invalide,
+.champ select.invalide {
+  border-color: var(--erreur);
+}
+
+.msg-erreur {
+  margin: 0;
+  min-height: 1.05rem;
+  font-size: 0.84rem;
+  color: var(--erreur);
+}
+
+.msg-succes {
+  margin: 0;
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+.msg-succes.visible {
+  padding: 0.85rem 1rem;
+  background-color: var(--succes-fond);
+  color: var(--succes-texte);
+}
+
+/* Pied de page */
+.pied-page {
+  background-color: #2b241d;
+  color: #efe7dc;
+  padding-top: 3rem;
+}
+
+.grille-pied {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.pied-page h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  color: #f4cb8e;
+}
+
+.logo-pied {
+  font-size: 1.4rem;
+}
+
+.liste-pied {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.adresse-pied {
+  font-style: normal;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.adresse-pied p,
+.pied-page section p {
+  margin: 0;
+}
+
+.bas-pied {
+  border-top: 1px solid rgba(239, 231, 220, 0.16);
+  padding: 1.1rem 0;
+  font-size: 0.9rem;
+}
+
+.bas-pied-interne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bas-pied p {
+  margin: 0;
+}
+
+.bas-pied a {
+  color: #f4cb8e;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .grille-hero,
+  .grille-apropos {
+    grid-template-columns: 1fr;
+  }
+
+  .rangee-trois {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .btn-hamburger {
+    display: flex;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 4.5rem;
+    left: 0;
+    right: 0;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--bordure);
+    box-shadow: var(--ombre);
+    padding: 1rem 1.25rem;
+  }
+
+  .navigation.ouvert {
+    display: block;
+  }
+
+  .liste-menu {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .rangee-deux,
+  .rangee-trois {
+    grid-template-columns: 1fr;
+  }
+
+  .formulaire-reservation {
+    padding: 1.35rem;
+  }
+}

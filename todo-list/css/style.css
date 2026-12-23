@@ -1,0 +1,368 @@
+/* ==========================================================================
+   Projet 3 — Application To-Do List
+   ========================================================================== */
+
+:root {
+  --fond: #eef2f7;
+  --surface: #ffffff;
+  --surface-douce: #f8fafc;
+  --texte: #1e293b;
+  --texte-doux: #526174;
+  --accent: #2563eb;
+  --accent-survol: #1d4ed8;
+  --succes: #059669;
+  --danger: #dc2626;
+  --danger-fond: #fee2e2;
+  --bordure: #d6dfea;
+  --ombre: 0 12px 30px rgba(30, 41, 59, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 44rem);
+  margin-inline: auto;
+}
+
+.masque-visuel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.entete-app {
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 2rem 0;
+}
+
+.entete-interne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.entete-app h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.65rem, 3.5vw, 2.2rem);
+}
+
+.sous-titre {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.lien-retour {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.45rem;
+  transition: background-color 0.2s ease;
+}
+
+.lien-retour:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+main {
+  flex: 1;
+  padding: 2rem 0 3rem;
+}
+
+.panneau-taches {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: var(--ombre);
+}
+
+/* Formulaire d'ajout */
+.formulaire-ajout {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.formulaire-ajout input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.78rem 1rem;
+  font: inherit;
+  border: 1.5px solid var(--bordure);
+  border-radius: 0.55rem;
+  color: var(--texte);
+  background-color: var(--surface-douce);
+}
+
+.formulaire-ajout input.champ-erreur {
+  border-color: var(--danger);
+}
+
+.btn-ajouter {
+  padding: 0.78rem 1.35rem;
+  border: none;
+  border-radius: 0.55rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.btn-ajouter:hover {
+  background-color: var(--accent-survol);
+}
+
+.message-erreur {
+  margin: 0.45rem 0 0;
+  min-height: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--danger);
+}
+
+/* Barre de compteur + filtres */
+.barre-controle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 1rem 0 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.compteur {
+  margin: 0;
+  font-weight: 600;
+  color: var(--texte-doux);
+  font-size: 0.94rem;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.btn-filtre {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background-color: var(--surface-douce);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-filtre:hover {
+  border-color: var(--accent);
+}
+
+.btn-filtre.actif {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Liste des tâches */
+.liste-taches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.element-tache {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  background-color: var(--surface-douce);
+  border: 1px solid var(--bordure);
+  border-radius: 0.65rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.element-tache:hover {
+  border-color: #b5c4d8;
+}
+
+.case-tache {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--succes);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.texte-tache {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: 0.98rem;
+}
+
+.element-tache.terminee .texte-tache {
+  text-decoration: line-through;
+  color: var(--texte-doux);
+  opacity: 0.75;
+}
+
+.champ-edition {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  font: inherit;
+  border: 1.5px solid var(--accent);
+  border-radius: 0.4rem;
+}
+
+.actions-tache {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.btn-action {
+  padding: 0.35rem 0.65rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 0.4rem;
+  border: 1px solid var(--bordure);
+  background-color: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-modifier:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-enregistrer {
+  background-color: var(--succes);
+  border-color: var(--succes);
+  color: #ffffff;
+}
+
+.btn-supprimer:hover {
+  background-color: var(--danger-fond);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.etat-vide {
+  text-align: center;
+  color: var(--texte-doux);
+  padding: 1.75rem 1rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.etat-vide.cache {
+  display: none;
+}
+
+.pied-panneau {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bordure);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-secondaire {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.45rem;
+  background-color: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondaire:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondaire:not(:disabled):hover {
+  background-color: var(--danger-fond);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pied-page {
+  text-align: center;
+  padding: 1.15rem;
+  color: var(--texte-doux);
+  font-size: 0.88rem;
+}
+
+.pied-page p {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .panneau-taches {
+    padding: 1.2rem;
+  }
+
+  .formulaire-ajout {
+    flex-direction: column;
+  }
+
+  .element-tache {
+    flex-wrap: wrap;
+  }
+
+  .actions-tache {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

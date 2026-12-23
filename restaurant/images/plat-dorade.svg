@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-labelledby="titre-dorade">
+  <title id="titre-dorade">Dorade royale grillée au citron et herbes de La Marsa</title>
+  <rect width="400" height="260" fill="#e6eef2"/>
+  <ellipse cx="204" cy="140" rx="154" ry="86" fill="#000000" fill-opacity="0.09"/>
+  <ellipse cx="200" cy="132" rx="152" ry="84" fill="#fffdf9" stroke="#2c6687" stroke-width="6"/>
+  <path d="M98 134 C138 82, 232 82, 276 130 L314 102 L302 132 L316 164 L276 138 C232 184, 138 184, 98 134 Z" fill="#9fb2bf" stroke="#5b6f7e" stroke-width="3"/>
+  <path d="M126 116 C168 102, 224 104, 256 122" stroke="#536574" stroke-width="2.5" fill="none"/>
+  <line x1="154" y1="112" x2="146" y2="152" stroke="#473322" stroke-width="4" stroke-linecap="round"/>
+  <line x1="190" y1="106" x2="182" y2="158" stroke="#473322" stroke-width="4" stroke-linecap="round"/>
+  <line x1="226" y1="110" x2="218" y2="154" stroke="#473322" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="5" fill="#0f172a"/>
+  <circle cx="129" cy="127" r="2" fill="#ffffff"/>
+  <circle cx="128" cy="186" r="18" fill="#f6d94c" stroke="#d9b218" stroke-width="3"/>
+  <circle cx="272" cy="80" r="12" fill="#3d5a45"/>
+  <circle cx="288" cy="88" r="9" fill="#52795c"/>
+  <circle cx="268" cy="186" r="9" fill="#dc2626"/>
+  <circle cx="246" cy="192" r="8" fill="#dc2626"/>
+</svg>

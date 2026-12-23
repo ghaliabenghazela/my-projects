@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" role="img" aria-labelledby="titre-salle">
+  <title id="titre-salle">Intérieur chaleureux à arches blanches et bleues inspiré de la médina</title>
+  <rect width="520" height="340" rx="20" fill="#f5ede1"/>
+  <rect x="0" y="250" width="520" height="90" fill="#d8b994"/>
+  <path d="M40 250 L40 120 A80 80 0 0 1 200 120 L200 250 Z" fill="#1e5c8a"/>
+  <path d="M56 250 L56 122 A64 64 0 0 1 184 122 L184 250 Z" fill="#89bddb"/>
+  <circle cx="120" cy="148" r="24" fill="#fff7d6"/>
+  <path d="M320 250 L320 120 A80 80 0 0 1 480 120 L480 250 Z" fill="#1e5c8a"/>
+  <path d="M336 250 L336 122 A64 64 0 0 1 464 122 L464 250 Z" fill="#89bddb"/>
+  <circle cx="400" cy="148" r="24" fill="#fff7d6"/>
+  <line x1="260" y1="0" x2="260" y2="78" stroke="#5c3d28" stroke-width="4"/>
+  <polygon points="242,78 278,78 286,118 234,118" fill="#d97706"/>
+  <circle cx="260" cy="100" r="10" fill="#fef3c7"/>
+  <rect x="172" y="232" width="176" height="16" rx="6" fill="#7c3d1e"/>
+  <rect x="194" y="248" width="14" height="58" fill="#5c2d16"/>
+  <rect x="312" y="248" width="14" height="58" fill="#5c2d16"/>
+  <ellipse cx="226" cy="228" rx="20" ry="6" fill="#fffaf3"/>
+  <ellipse cx="294" cy="228" rx="20" ry="6" fill="#fffaf3"/>
+  <rect x="255" y="206" width="10" height="26" fill="#3d5a45"/>
+  <circle cx="260" cy="198" r="12" fill="#e67e22"/>
+  <circle cx="64" cy="252" r="22" fill="#3d5a45"/>
+  <circle cx="80" cy="236" r="18" fill="#52795c"/>
+  <rect x="52" y="266" width="38" height="32" rx="6" fill="#a63d1f"/>
+</svg>

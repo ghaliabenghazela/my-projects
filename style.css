@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Page d'accueil du dépôt TP Programmation Web — ESEN La Manouba
+   ========================================================================== */
+
+:root {
+  --couleur-fond: #f4f6fa;
+  --couleur-surface: #ffffff;
+  --couleur-entete: #0f2942;
+  --couleur-entete-accent: #1d4e7a;
+  --couleur-texte: #1b2430;
+  --couleur-texte-secondaire: #4b5868;
+  --couleur-accent: #165e91;
+  --couleur-accent-survol: #0f446b;
+  --couleur-bordure: #dce3ec;
+  --rayon: 0.75rem;
+  --ombre-douce: 0 4px 16px rgba(15, 41, 66, 0.08);
+  --ombre-survol: 0 10px 26px rgba(15, 41, 66, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.entete-portail {
+  background: linear-gradient(135deg, var(--couleur-entete) 0%, var(--couleur-entete-accent) 100%);
+  color: #ffffff;
+  padding: 3.5rem 0 3rem;
+}
+
+.etiquette {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #bcd9f2;
+}
+
+.entete-portail h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.filiere {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e6f2fc;
+}
+
+.sous-titre {
+  margin: 0;
+  max-width: 44rem;
+  color: #d6e6f5;
+}
+
+main {
+  flex: 1;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.section-projets h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  color: var(--couleur-entete);
+}
+
+.intro-section {
+  margin: 0 0 2rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.grille-projets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 1.5rem;
+}
+
+.carte-projet {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+  box-shadow: var(--ombre-douce);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carte-projet:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre-survol);
+}
+
+.numero-projet {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--couleur-accent);
+}
+
+.carte-projet h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--couleur-entete);
+}
+
+.carte-projet p {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.lien-projet {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  background-color: var(--couleur-accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 0.45rem;
+  transition: background-color 0.2s ease;
+}
+
+.lien-projet:hover,
+.lien-projet:focus-visible {
+  background-color: var(--couleur-accent-survol);
+}
+
+.lien-projet:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.pied-portail {
+  background-color: var(--couleur-surface);
+  border-top: 1px solid var(--couleur-bordure);
+  padding: 1.25rem 0;
+  text-align: center;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.9rem;
+}
+
+.pied-portail p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .entete-portail {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .carte-projet {
+    padding: 1.25rem;
+  }
+}

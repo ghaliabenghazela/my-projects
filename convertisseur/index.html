@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur d'unités et de devises</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <div>
+        <h1>Convertisseur universel</h1>
+        <p class="sous-titre">Longueur, masse, température et devises — calcul dynamique et instantané.</p>
+      </div>
+      <a class="lien-retour" href="../index.html">Accueil TP</a>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section class="carte-convertisseur" aria-labelledby="titre-convertisseur">
+      <h2 id="titre-convertisseur" class="masque-visuel">Paramètres de conversion</h2>
+
+      <div class="onglets-categories" role="group" aria-label="Choisir une catégorie de conversion">
+        <button type="button" class="btn-categorie actif" data-categorie="longueur" aria-pressed="true">Longueur</button>
+        <button type="button" class="btn-categorie" data-categorie="masse" aria-pressed="false">Masse</button>
+        <button type="button" class="btn-categorie" data-categorie="temperature" aria-pressed="false">Température</button>
+        <button type="button" class="btn-categorie" data-categorie="devises" aria-pressed="false">Devises</button>
+      </div>
+
+      <form id="formulaire-conversion" class="formulaire-conversion" novalidate>
+        <div class="champ-valeur">
+          <label for="valeur-entree">Valeur à convertir</label>
+          <input
+            type="text"
+            id="valeur-entree"
+            name="valeur"
+            inputmode="decimal"
+            value="1"
+            placeholder="Ex. 12,5 ou 12.5"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="grille-unites">
+          <div class="champ-unite">
+            <label for="unite-depart">Unité de départ</label>
+            <select id="unite-depart" name="depart"></select>
+          </div>
+
+          <button type="button" id="btn-inverser" class="btn-inverser" aria-label="Inverser les unités de départ et d'arrivée" title="Inverser les unités">
+            ⇄
+          </button>
+
+          <div class="champ-unite">
+            <label for="unite-arrivee">Unité d'arrivée</label>
+            <select id="unite-arrivee" name="arrivee"></select>
+          </div>
+        </div>
+
+        <p id="message-erreur" class="message-erreur" role="alert" aria-live="polite"></p>
+
+        <section class="zone-resultat" aria-label="Résultat de la conversion" aria-live="polite">
+          <p class="etiquette-resultat">Résultat</p>
+          <p id="resultat-principal" class="resultat-principal">1 m = 100 cm</p>
+          <p id="taux-detail" class="taux-detail"></p>
+        </section>
+
+        <p id="note-devises" class="note-devises cache">
+          Les taux de change utilisés sont des taux indicatifs saisis manuellement dans l'objet JavaScript (fonctionnement hors ligne).
+        </p>
+
+        <div class="actions-bas">
+          <button type="submit" class="btn-convertir">Convertir et enregistrer</button>
+          <button type="button" id="btn-reinitialiser" class="btn-reset">Effacer</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="carte-historique" aria-labelledby="titre-historique">
+      <div class="entete-historique">
+        <h2 id="titre-historique">Dernières conversions</h2>
+        <button type="button" id="btn-vider-historique" class="btn-lien">Vider</button>
+      </div>
+      <ul id="liste-historique" class="liste-historique"></ul>
+      <p id="historique-vide" class="historique-vide">Cliquez sur « Convertir et enregistrer » pour garder une trace ici.</p>
+    </section>
+  </main>
+
+  <footer class="pied-page">
+    <p>Projet 4 · TP Programmation Web — ESEN La Manouba</p>
+  </footer>
+</body>
+</html>

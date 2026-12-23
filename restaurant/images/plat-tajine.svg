@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-labelledby="titre-tajine">
+  <title id="titre-tajine">Tajine tunisien au poulet, fromage et persil</title>
+  <rect width="400" height="260" fill="#f5e9d6"/>
+  <ellipse cx="204" cy="140" rx="134" ry="88" fill="#000000" fill-opacity="0.09"/>
+  <ellipse cx="200" cy="132" rx="132" ry="86" fill="#fffaf3" stroke="#3d5a45" stroke-width="6"/>
+  <polygon points="128,176 168,84 268,108 242,184" fill="#d99a2b" stroke="#9e6312" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="168,84 268,108 258,128 160,104" fill="#f0c24d"/>
+  <circle cx="176" cy="144" r="7" fill="#3d5a45"/>
+  <circle cx="206" cy="128" r="8" fill="#f8fafc"/>
+  <circle cx="222" cy="158" r="7" fill="#3d5a45"/>
+  <circle cx="192" cy="164" r="6" fill="#c94f28"/>
+  <circle cx="236" cy="136" r="6" fill="#c94f28"/>
+  <circle cx="110" cy="112" r="10" fill="#3d5a45"/>
+  <circle cx="122" cy="96" r="8" fill="#52795c"/>
+  <circle cx="292" cy="150" r="15" fill="#f4d44d" stroke="#d4aa1a" stroke-width="2.5"/>
+</svg>
